@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>لوحة إدارة بوشي</title>
+<!-- [أمان] CSP: السكربت من موقعنا + مكتبة supabase-js من jsdelivr فقط. بلا سكربتات مضمّنة. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://gwenlqpuctchtultmxxg.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
+<style>
+:root{--bg:#f4f6fa;--card:#fff;--ink:#1c2260;--mut:#667;--line:#dde;--ok:#1a7f4b;--bad:#c0392b;--acc:#33418f}
+*{box-sizing:border-box}body{margin:0;font-family:Tajawal,Arial,sans-serif;background:var(--bg);color:#222}
+header{background:var(--ink);color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5}
+nav{display:flex;gap:6px;overflow-x:auto;padding:10px 12px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:48px;z-index:4}
+nav button{white-space:nowrap}main{max-width:900px;margin:0 auto;padding:12px}
+button,select,input,textarea{font:inherit}
+button{border:0;border-radius:8px;padding:8px 14px;background:var(--acc);color:#fff;cursor:pointer}
+button.sec{background:#e8eaf3;color:var(--ink)}button.bad{background:var(--bad)}button:disabled{opacity:.5}
+nav button.on{background:var(--ink)}nav button:not(.on){background:#e8eaf3;color:var(--ink)}
+input,select,textarea{width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:#fff}
+label{display:block;font-size:13px;color:var(--mut);margin:8px 0 3px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1 1 120px}.row>.fit{flex:0 0 auto}
+.tag{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px;background:#e8eaf3}
+.tag.new{background:#fff3cd}.tag.confirmed{background:#d6ecff}.tag.delivered{background:#d4f4e2}.tag.cancelled{background:#f8d7da}
+.mut{color:var(--mut);font-size:13px}#toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:10px 18px;border-radius:99px;display:none;z-index:9}
+.opt{display:grid;grid-template-columns:2fr 1fr auto auto auto;gap:6px;align-items:center;margin:4px 0}
+.opt input[type=checkbox]{width:auto}
+</style>
+</head>
+<body>
+<div id="app"></div><div id="toast" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
